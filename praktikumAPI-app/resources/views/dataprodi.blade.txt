@@ -1,0 +1,91 @@
+@extends('layouts.app')
+
+@extends('layouts.app')
+
+@section('title', 'Prodi Informatika')
+
+@section('content')
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknik Informatika UPTT</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .text-container {
+            text-align: center;
+            position: relative;
+        }
+        
+        .main-text {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(90deg, #1e3c72, #2a5298, #1e3c72);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient 3s ease infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            line-height: 1.2;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .main-text:hover {
+            transform: scale(1.05);
+        }
+        
+        .university {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: #2c3e50;
+            margin-top: 20px;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+        
+        .tech-icon {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: #2a5298;
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="text-container">
+        <div class="tech-icon">💻</div>
+        <div class="main-text">Teknik Informatika</div>
+        <div class="university">Universitas Pahlawan Tuanku Tambusai</div>
+    </div>
+</body>
+</html>
+@endsection

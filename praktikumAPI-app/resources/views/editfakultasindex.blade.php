@@ -1,0 +1,98 @@
+@extends('layouts.app')
+
+@section('content')
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Data Fakultas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0"><i class="fas fa-edit me-2"></i>Edit Data Fakultas</h2>
+            <a href="{{ route('datafakultas.index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Kembali
+            </a>
+        </div>
+        
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Pilih Fakultas yang akan diedit</h5>
+            </div>
+            <div class="card-body">
+                @if(count($fakultas) > 0)
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>No</th>
+                                    <th>Kode Fakultas</th>
+                                    <th>Nama Fakultas</th>
+                                    <th>Dekan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                 @foreach($fakultas as $item)
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $item->kode_fakultas }}</td>
+                                        <td>{{ $item->nama_fakultas }}</td>
+                                        <td>{{ $item->dekan }}</td>
+                                        <td>
+                                            <a href="{{ route('datafakultas.edit', $item->id) }}" 
+                                               class="btn btn-sm btn-primary" 
+                                               title="Edit">
+                                                <i class="fas fa-edit"></i> Edit
+                                            </a>
+                                             <form action="{{ route('datafakultas.destroy', $item->id) }}" 
+                                                  method="POST" 
+                                                  style="display: inline;">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" 
+                                                        class="btn btn-sm btn-danger" 
+                                                        title="Hapus"
+                                                        onclick="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @else
+                    <div class="text-center py-5">
+                        <i class="fas fa-university fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">Belum ada data fakultas</h5>
+                        <p class="text-muted">Silakan tambahkan data fakultas terlebih dahulu</p>
+                        <a href="{{ route('datafakultas.create') }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Tambah Data
+                        </a>
+                    </div>
+                @endif
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+@endsection
